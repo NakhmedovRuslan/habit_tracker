@@ -51,7 +51,7 @@ jobs:
         run: pip install poetry==2.3.2
 
       - name: Install dependencies
-        run: poetry install --with dev,lint
+        run: poetry install --with dev,lint --no-root
 
       - name: Run tests
         run: poetry run python manage.py test
