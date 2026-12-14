@@ -1,8 +1,13 @@
 from django.urls import path
 
-from habit.views import (HabitCreateAPIView, HabitDestroyAPIView,
-                         HabitListAPIView, HabitRetrieveAPIView,
-                         HabitUpdateAPIView, PublicHabitListAPIView)
+from habit.views import (
+    HabitCreateAPIView,
+    HabitDestroyAPIView,
+    HabitListAPIView,
+    HabitRetrieveAPIView,
+    HabitUpdateAPIView,
+    PublicHabitListAPIView,
+)
 
 app_name = "habit"
 urlpatterns = [
