@@ -12,13 +12,13 @@ jobs:
       postgres:
         image: postgres:16
         env:
-          POSTGRES_DB: habittracker
+          POSTGRES_DB: habit_tracker
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: postgres
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U postgres -d habittracker"
+          --health-cmd "pg_isready -U postgres -d habit_tracker"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
@@ -32,7 +32,7 @@ jobs:
       SECRET_KEY: test-secret-key
       STRIPE_API_KEY: sk_test_dummy_key_for_ci
       DEBUG: "False"
-      NAME: habittracker
+      NAME: habit_tracker
       USER: postgres
       PASSWORD: postgres
       HOST: 127.0.0.1
@@ -79,7 +79,7 @@ jobs:
         with:
           context: .
           push: true
-          tags: ${{ secrets.DOCKER_HUB_USERNAME }}/habittracker:latest
+          tags: ${{ secrets.DOCKER_HUB_USERNAME }}/habit_tracker:latest
 
   deploy:
     needs: build
