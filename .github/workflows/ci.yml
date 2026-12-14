@@ -51,14 +51,23 @@ jobs:
         run: pip install poetry==2.3.2
 
       - name: Install dependencies
-        run: poetry install --with dev
+        run: poetry install --with dev,lint
 
       - name: Run tests
         run: poetry run python manage.py test
 
+      - name: Run Flake8
+        run: poetry run flake8 .
+
+      - name: Check Black
+        run: poetry run black --check .
+
+      - name: Check isort
+        run: poetry run isort --check-only .
+
   build:
     needs: test
-    if: github.event_name == 'push' && github.ref == 'refs/heads/hometask_34.2'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/dev'
     runs-on: ubuntu-latest
 
     steps:
@@ -83,7 +92,7 @@ jobs:
 
   deploy:
     needs: build
-    if: github.event_name == 'push' && github.ref == 'refs/heads/hometask_34.2'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/dev'
     runs-on: ubuntu-latest
 
     steps:
