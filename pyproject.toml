@@ -36,3 +36,6 @@ lint = [
 dev = [
     "coverage (>=7.17.4,<8.0.0)"
 ]
+
+[tool.isort]
+profile = "black"
